@@ -286,6 +286,59 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .xpb.on{background:var(--blue);color:#fff}
 .pdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 8px 1px 0;vertical-align:middle}
 @media (max-width:860px){.cdot{width:22px;height:22px}.xpb{padding:4px 10px;font-size:13px}.need{gap:18px}}
+
+/* ---------- Kompakte Seitenleiste (ohne Scrollen) ---------- */
+@media (min-width:861px){
+  .side{gap:8px;padding:10px 10px 8px;overflow-y:auto}
+  .nox canvas{width:32px;height:32px}
+  .nav{min-height:25px;padding:2px 8px;font-size:13px;gap:8px}
+  .nav .ic svg{width:14px;height:14px}
+  .sec h4{margin:2px 8px 2px;font-size:11px}
+}
+.chips{display:flex;flex-wrap:wrap;gap:4px;padding:2px 2px 0}
+.chips .nav{width:auto;min-height:24px;padding:2px 9px 2px 6px;border-radius:12px;background:var(--hover);gap:5px;font-size:12.5px}
+.chips .nav.on{background:var(--sel)}
+.chips .nav .dot{margin:0;width:8px;height:8px}
+.chips .nav .lb{overflow:visible}
+.chips .nav .ct{font-size:11px}
+/* ---------- Löschen + Brennt ---------- */
+.tr button.delx{color:var(--faint);font-size:13px}
+.tr button.delx:hover{color:#fff;background:var(--red)}
+.fbt{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:1px 8px;border-radius:6px;background:var(--hover);color:var(--ink2);filter:grayscale(1);opacity:.7}
+.fbt svg{width:12px;height:12px}
+.fbt.on{filter:none;opacity:1;background:rgba(229,72,77,.14);color:var(--red);font-weight:600}
+.printbtn{margin-left:4px}
+.head .searchbtn+.printbtn{margin-left:0}
+@media (max-width:860px){.fbt{padding:4px 10px;font-size:13px}}
+/* ---------- Druckseite ---------- */
+#printSheet{display:none}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  html,body{background:#fff!important;color:#000;height:auto}
+  .app,.toast,.fab,dialog,.pop{display:none!important}
+  #printSheet{display:block;font:6.8pt/1.25 -apple-system,Helvetica,Arial,sans-serif;color:#111}
+  .pTop{display:flex;gap:12px;align-items:baseline;margin-bottom:4mm}
+  .pTop b{font-size:13pt}
+  .pTop span{color:#666}
+  .pCols{column-count:5;column-gap:3mm}
+  .pBox{break-inside:avoid;border:0.6pt solid #bbb;border-radius:2mm;padding:1.4mm 2mm;margin:0 0 2mm;display:inline-block;width:100%}
+  .pBox.pHot{border-color:#e5484d;border-width:1pt}
+  .pBox h3{margin:0 0 1mm;font-size:8pt}
+  .pRow{display:flex;gap:1.4mm;align-items:flex-start;padding:0.5mm 0}
+  .pCk{flex:none;width:2.6mm;height:2.6mm;border:0.6pt solid #333;border-radius:0.6mm;margin-top:0.3mm}
+  .pCk.sm{width:2mm;height:2mm;border-radius:50%}
+  .pDot{flex:none;width:1.6mm;height:1.6mm;border-radius:50%;margin-top:0.8mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pTx{flex:1;min-width:0;overflow-wrap:anywhere}
+  .pMeta{flex:none;display:flex;gap:1mm;color:#555;font-size:6.6pt}
+  .pLab{border:0.5pt solid;border-radius:1mm;padding:0 0.8mm;max-width:15mm;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pFire{color:#c62828}
+  .pStep{display:flex;gap:1.2mm;padding:0.2mm 0 0.2mm 5mm;color:#333;font-size:7pt}
+  .pStep.d span:last-child{text-decoration:line-through;color:#999}
+  .pBlank{padding-top:1mm}
+  .pLine{flex:1;border-bottom:0.5pt solid #aaa;height:2.8mm}
+  .pOpts{flex:none;display:flex;gap:0.8mm;align-items:center;font-size:6pt;color:#666}
+  .pO{width:2.2mm;height:2.2mm;border-radius:50%;border:0.8pt solid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -300,7 +353,6 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
     <div class="sec" id="secActs"></div>
     <div class="sec" id="secLabels"></div>
     <div class="sidefoot">
-      <div class="seg" title="Dringlichkeit"><button data-mode="ampel">Ampel</button><button data-mode="eisen">Eisenhower</button></div>
       <div class="links"><button id="exportBtn" title="Alle Daten als Datei sichern">Sichern</button><button id="importBtn" title="Sicherung laden">Laden</button></div>
       <div class="syncbox" id="syncBox"></div>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -310,6 +362,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 </div>
 <div class="toast" id="toast" hidden><span id="toastTxt"></span><button id="toastUndo">Rückgängig</button></div>
 
+<div id="printSheet"></div>
 <dialog id="login"></dialog>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
 <script src="config.js"></script>
