@@ -10,13 +10,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Organizer</title>
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Aufgaben, Termine und Fristen – mit Nox">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
-  --main:#ffffff; --side:#f4f4f6; --ink:#232326; --ink2:#55555c; --muted:#8e8e95; --faint:#c3c3c9;
+  --main:#ffffff; --side:#f4f4f6; --ink:#232326; --ink2:#4d4d54; --muted:#6a6a72; --faint:#c3c3c9;
   --hover:#f2f2f5; --sel:#e3ecfd; --line:#ececf0; --card:#ffffff;
-  --blue:#2f7bf6; --yellow:#f5b300; --red:#e5484d; --green:#30a46c; --orange:#f07f3c;
+  --blue:#1f66dc; --yellow:#f5b300; --red:#e5484d; --green:#30a46c; --orange:#f07f3c;
   --shadow:0 2px 6px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.08);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
 }
@@ -277,9 +278,9 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 /* ---------- Neue Aufgabe: Farbe + XP, neutrale Haken ---------- */
 .add{flex-wrap:wrap}
 .need{flex-basis:100%;display:flex;gap:22px;align-items:center;padding:4px 0 2px 27px}
-.ng{display:flex;gap:7px;align-items:center}
+.ng{display:flex;gap:8px;align-items:center}
 .nl{font-size:11.5px;color:var(--muted);margin-left:2px}
-.cdot{width:16px;height:16px;border-radius:50%;opacity:.35;transition:opacity .1s}
+.cdot{width:18px;height:18px;border-radius:50%;opacity:.35;transition:opacity .1s}
 .cdot:hover{opacity:.8}
 .cdot.on{opacity:1;box-shadow:0 0 0 2px var(--main),0 0 0 3.5px var(--ink2)}
 .xpb{font-size:11.5px;padding:1px 7px;border-radius:6px;background:var(--hover);color:var(--ink2)}
@@ -289,16 +290,19 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 
 /* ---------- Kompakte Seitenleiste (ohne Scrollen) ---------- */
 @media (min-width:861px){
-  .side{gap:8px;padding:10px 10px 8px;overflow-y:auto}
-  .nox canvas{width:32px;height:32px}
+  .side{gap:3px;padding:7px 10px 5px;overflow-y:auto}
+  .nox canvas{width:28px;height:28px}
+  .nox{margin-bottom:4px}
+  .sidefoot .links button{padding:2px 5px}
+  .xp{margin-top:3px}
   .nav{min-height:25px;padding:2px 8px;font-size:13px;gap:8px}
   .nav .ic svg{width:14px;height:14px}
   .sec h4{margin:2px 8px 2px;font-size:11px}
 }
 .chips{display:flex;flex-direction:column;gap:0}
 @media (min-width:861px){
-  .side .nav{min-height:22px;padding:1px 8px;font-size:12.5px}
-  .side .sec h4{margin:4px 8px 1px}
+  .side .nav{min-height:24px;padding:1px 8px;font-size:12.5px}
+  .side .sec h4{margin:3px 8px 0;line-height:1.3}
   .side .sec{gap:0}
   .sidefoot{gap:4px}
   .chips .nav .dot{margin:0 4.5px}
@@ -306,7 +310,9 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 /* ---------- Löschen + Brennt ---------- */
 .tr button.delx{color:var(--faint);font-size:13px}
 .tr button.delx:hover{color:#fff;background:var(--red)}
-.fbt{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:1px 8px;border-radius:6px;background:var(--hover);color:var(--ink2);filter:grayscale(1);opacity:.7}
+.fbt{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:1px 8px;border-radius:6px;background:var(--hover);color:var(--ink2)}
+.fbt svg{filter:grayscale(1);opacity:.6}
+.fbt.on svg{filter:none;opacity:1}
 .fbt svg{width:12px;height:12px}
 .fbt.on{filter:none;opacity:1;background:rgba(229,72,77,.14);color:var(--red);font-weight:600}
 .printbtn{margin-left:4px}
@@ -392,6 +398,20 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .btn.danger:hover{background:rgba(229,72,77,.08)}
 #evdlg{width:min(520px,94vw)}
 @media (max-width:860px){.wd .wplus{opacity:1;width:18px;height:18px;right:3px;bottom:3px}.efld input,.efld select,.slot input,.slot select,.evform textarea{font-size:16px}}
+
+/* ---------- Barrierefreiheit ---------- */
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wd.today .wnum,.wd.today .wn{color:var(--blue)}
+@media (max-width:860px){
+  .nav{min-height:40px}
+  .box{width:24px;height:24px}
+  .tr button{width:36px;height:36px}
+  .tr button.info{width:26px;height:26px;margin:0 5px}
+  .chips .nav,.side .nav{min-height:40px;font-size:15px}
+  .pillbtn{padding:7px 10px}
+  .open .steps .x{opacity:1;width:32px;height:32px}
+}
 </style>
 </head>
 <body>
@@ -420,6 +440,6 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 <dialog id="login"></dialog>
 <button class="fab" id="fab" aria-label="Neue Aufgabe">+</button>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
